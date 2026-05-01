@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Celestial Blueprint — 24 February 1986</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dim: #6B5A30;
+  --ink: #0E0E0E;
+  --ink2: #1A1714;
+  --paper: #F7F3EC;
+  --paper2: #EDE8DF;
+  --paper3: #E2DDD3;
+  --red-chi: #8B2A2A;
+  --red-chi-light: #C94040;
+  --teal-chi: #1B5E52;
+  --teal-chi-light: #2D8C7A;
+  --purple-west: #3D2B6B;
+  --purple-west-light: #6B4FA8;
+  --slate: #4A4540;
+  --slate2: #7A736C;
+  --border: rgba(201,168,76,0.25);
+  --border2: rgba(201,168,76,0.12);
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ─── HEADER ─── */
+.header {
+  background: linear-gradient(160deg, #0E0E0E 0%, #1A1410 50%, #0E0E0E 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 48px 40px 36px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: -60px; left: 50%; transform: translateX(-50%);
+  width: 500px; height: 300px;
+  background: radial-gradient(ellipse, rgba(201,168,76,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.header-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+  opacity: 0.8;
+}
+.header-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 400;
+  color: var(--paper);
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+.header-title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+.header-meta {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--slate2);
+  letter-spacing: 0.05em;
+}
+.header-tags {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.header-tag {
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  padding: 4px 14px;
+  border: 0.5px solid var(--border);
+  border-radius: 20px;
+  color: var(--gold-dim);
+  letter-spacing: 0.05em;
+}
+
+/* ─── NAV ─── */
+.nav {
+  background: #111;
+  border-bottom: 1px solid var(--border2);
+  padding: 0 40px;
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav-btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--slate2);
+  padding: 14px 18px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.nav-btn:hover { color: var(--paper); }
+.nav-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* ─── MAIN ─── */
+.main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+/* ─── PANELS ─── */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ─── SECTION ─── */
+.section { margin-bottom: 40px; }
+.section-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+  opacity: 0.7;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--paper);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border2);
+}
+
+/* ─── GRID ─── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+@media (max-width: 700px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .nav { padding: 0 12px; }
+  .main { padding: 24px 16px 60px; }
+  .header { padding: 32px 20px 28px; }
+}
+@media (max-width: 900px) {
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+  .grid-4 { grid-template-columns: 1fr 1fr; }
+}
+
+/* ─── CARDS ─── */
+.card {
+  background: rgba(255,255,255,0.03);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.card-gold {
+  background: rgba(201,168,76,0.05);
+  border-color: rgba(201,168,76,0.3);
+}
+.card-red {
+  background: rgba(139,42,42,0.08);
+  border-color: rgba(139,42,42,0.3);
+}
+.card-teal {
+  background: rgba(27,94,82,0.1);
+  border-color: rgba(27,94,82,0.35);
+}
+.card-purple {
+  background: rgba(61,43,107,0.15);
+  border-color: rgba(107,79,168,0.35);
+}
+.card-label {
+  font-size: 10px;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--slate2);
+  margin-bottom: 6px;
+}
+.card-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--paper);
+  margin-bottom: 4px;
+}
+.card-value.xl { font-size: 26px; }
+.card-sub {
+  font-size: 12px;
+  color: var(--slate2);
+  line-height: 1.5;
+}
+
+/* ─── INSIGHT BLOCKS ─── */
+.insight {
+  border-left: 2px solid;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  border-radius: 0 8px 8px 0;
+}
+.insight-gold { border-color: var(--gold); background: rgba(201,168,76,0.05); }
+.insight-red { border-color: var(--red-chi-light); background: rgba(139,42,42,0.06); }
+.insight-teal { border-color: var(--teal-chi-light); background: rgba(27,94,82,0.07); }
+.insight-purple { border-color: var(--purple-west-light); background: rgba(61,43,107,0.1); }
+.insight-amber { border-color: #BA7517; background: rgba(186,117,23,0.07); }
+.insight h { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 5px; }
+.insight-gold h { color: var(--gold-light); }
+.insight-red h { color: #E57373; }
+.insight-teal h { color: #4DB6AC; }
+.insight-purple h { color: #9C8FD0; }
+.insight-amber h { color: #E8A835; }
+.insight p { font-size: 13px; color: rgba(247,243,236,0.8); line-height: 1.65; }
+
+/* ─── METER ─── */
+.meter-row {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 10px;
+}
+.meter-label { font-size: 12px; color: var(--slate2); min-width: 130px; }
+.meter-track { flex: 1; height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; }
+.meter-fill { height: 4px; border-radius: 2px; transition: width 0.8s ease; }
+.meter-val { font-size: 12px; font-family: 'DM Mono', monospace; color: var(--gold); min-width: 28px; text-align: right; }
+
+/* ─── BAZI PILLARS ─── */
+.pillar-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+.pillar {
+  background: rgba(255,255,255,0.03);
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 10px;
+  text-align: center;
+}
+.pillar-name { font-size: 9px; font-family: 'DM Mono', monospace; letter-spacing: 0.12em; text-transform: uppercase; color: var(--slate2); margin-bottom: 8px; }
+.pillar-stem { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--gold-light); margin-bottom: 2px; }
+.pillar-branch { font-size: 13px; color: var(--slate2); margin-bottom: 8px; }
+.pillar-animal { font-size: 26px; margin-bottom: 6px; }
+.pillar-element { font-size: 10px; font-family: 'DM Mono', monospace; color: var(--slate2); }
+.pillar-star { font-size: 10px; padding: 2px 8px; border-radius: 12px; margin-top: 6px; display: inline-block; }
+.star-red { background: rgba(139,42,42,0.25); color: #E57373; border: 0.5px solid rgba(229,115,115,0.3); }
+.star-teal { background: rgba(27,94,82,0.25); color: #4DB6AC; border: 0.5px solid rgba(77,182,172,0.3); }
+
+/* ─── PILLS ─── */
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.pill {
+  font-size: 11px; font-family: 'DM Mono', monospace;
+  padding: 3px 10px; border-radius: 20px;
+  border: 0.5px solid;
+}
+.pill-gold { background: rgba(201,168,76,0.1); border-color: rgba(201,168,76,0.4); color: var(--gold-light); }
+.pill-green { background: rgba(45,140,122,0.1); border-color: rgba(45,140,122,0.4); color: #4DB6AC; }
+.pill-red { background: rgba(139,42,42,0.15); border-color: rgba(201,80,80,0.4); color: #EF9A9A; }
+.pill-purple { background: rgba(61,43,107,0.15); border-color: rgba(107,79,168,0.4); color: #9C8FD0; }
+.pill-amber { background: rgba(186,117,23,0.1); border-color: rgba(232,168,53,0.4); color: #E8A835; }
+
+/* ─── SYSTEM MAP ─── */
+.system-map {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: 0;
+  align-items: center;
+  margin: 30px 0;
+}
+.system-box {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 16px;
+  text-align: center;
+}
+.system-icon { font-size: 28px; margin-bottom: 10px; }
+.system-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  color: var(--paper);
+  margin-bottom: 6px;
+}
+.system-desc { font-size: 11px; color: var(--slate2); line-height: 1.5; }
+.connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 10px;
+  gap: 4px;
+}
+.conn-line { width: 1px; height: 40px; background: var(--border); }
+.conn-label { font-size: 9px; font-family: 'DM Mono', monospace; color: var(--gold-dim); text-align: center; letter-spacing: 0.1em; writing-mode: vertical-rl; }
+.intersect-box {
+  background: rgba(201,168,76,0.06);
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  margin: 20px 0;
+}
+.intersect-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  color: var(--gold-light);
+  margin-bottom: 8px;
+}
+.intersect-body { font-size: 12px; color: var(--slate2); line-height: 1.6; }
+
+/* ─── ELEMENT BARS ─── */
+.element-row { margin-bottom: 12px; }
+.element-name { font-size: 11px; font-family: 'DM Mono', monospace; color: var(--slate2); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+.element-track { height: 8px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden; }
+.element-fill { height: 100%; border-radius: 4px; }
+
+/* ─── SCORE RING ─── */
+.score-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin: 20px 0; }
+.score-cell { text-align: center; padding: 16px 8px; }
+.score-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  color: var(--gold-light);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.score-label { font-size: 11px; color: var(--slate2); font-family: 'DM Mono', monospace; letter-spacing: 0.06em; }
+
+/* ─── TRADING BLOCK ─── */
+.trading-verdict {
+  background: linear-gradient(135deg, rgba(139,42,42,0.12), rgba(186,117,23,0.08));
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin: 20px 0;
+}
+.verdict-label { font-size: 9px; font-family: 'DM Mono', monospace; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.verdict-title { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--paper); margin-bottom: 10px; }
+.verdict-body { font-size: 13px; color: rgba(247,243,236,0.75); line-height: 1.7; }
+
+/* ─── WARNING / GOOD BOX ─── */
+.warn-box {
+  background: rgba(139,42,42,0.08);
+  border: 0.5px solid rgba(201,80,80,0.3);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: rgba(247,243,236,0.75);
+  line-height: 1.6;
+  margin: 10px 0;
+}
+.good-box {
+  background: rgba(27,94,82,0.08);
+  border: 0.5px solid rgba(45,140,122,0.3);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: rgba(247,243,236,0.75);
+  line-height: 1.6;
+  margin: 10px 0;
+}
+
+/* ─── DIVIDER ─── */
+.div { border: none; border-top: 1px solid var(--border2); margin: 28px 0; }
+
+/* ─── TIMELINE ─── */
+.timeline { border-left: 1px solid var(--border); padding-left: 24px; }
+.tl-item { position: relative; margin-bottom: 20px; }
+.tl-dot {
+  position: absolute; left: -30px; top: 4px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--gold); opacity: 0.7;
+}
+.tl-period { font-size: 10px; font-family: 'DM Mono', monospace; color: var(--gold); letter-spacing: 0.08em; margin-bottom: 3px; }
+.tl-text { font-size: 13px; color: rgba(247,243,236,0.75); line-height: 1.6; }
+
+/* ─── COMPASS ─── */
+.compass-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+.compass-dir {
+  border-radius: 8px;
+  padding: 10px 14px;
+  border: 0.5px solid;
+}
+.compass-good { background: rgba(27,94,82,0.1); border-color: rgba(45,140,122,0.35); }
+.compass-bad { background: rgba(139,42,42,0.08); border-color: rgba(201,80,80,0.3); }
+.compass-dir-title { font-size: 12px; font-weight: 500; margin-bottom: 2px; }
+.compass-good .compass-dir-title { color: #4DB6AC; }
+.compass-bad .compass-dir-title { color: #EF9A9A; }
+.compass-dir-sub { font-size: 11px; color: var(--slate2); }
+
+/* ─── DISCLAIMER ─── */
+.disclaimer {
+  text-align: center;
+  padding: 24px;
+  font-size: 11px;
+  color: var(--slate2);
+  border-top: 1px solid var(--border2);
+  margin-top: 60px;
+  line-height: 1.6;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-label">Celestial Blueprint · Personal Reading</div>
+  <h1 class="header-title">The <em>Stars & Stars</em><br>of 24 February 1986</h1>
+  <p class="header-meta">8:32 AM · Singapore · GMT +8</p>
+  <div class="header-tags">
+    <span class="header-tag">☉ Pisces</span>
+    <span class="header-tag">☽ Leo</span>
+    <span class="header-tag">↑ Aries</span>
+    <span class="header-tag">🐯 Fire Tiger</span>
+    <span class="header-tag">丙火 Bing Fire</span>
+    <span class="header-tag">Kua 2/8</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="show('overview',this)">Overview</button>
+  <button class="nav-btn" onclick="show('systems',this)">The 3 Systems</button>
+  <button class="nav-btn" onclick="show('wealth',this)">Wealth & Trading</button>
+  <button class="nav-btn" onclick="show('career',this)">Career</button>
+  <button class="nav-btn" onclick="show('relationships',this)">Relationships</button>
+  <button class="nav-btn" onclick="show('family',this)">Family</button>
+  <button class="nav-btn" onclick="show('fengshui',this)">Feng Shui</button>
+  <button class="nav-btn" onclick="show('forecast',this)">2026 Forecast</button>
+  <button class="nav-btn" onclick="show('forecast2027',this)">2027 Forecast</button>
+</nav>
+
+<main class="main">
+
+<!-- ════════════════════ OVERVIEW ════════════════════ -->
+<div id="panel-overview" class="panel active">
+
+  <div class="section">
+    <div class="section-eyebrow">Celestial Snapshot</div>
+    <div class="section-title">Your Complete Cosmic Profile</div>
+
+    <div class="grid-3" style="margin-bottom:16px;">
+      <div class="card card-purple">
+        <div class="card-label">Western — The Big Three</div>
+        <div class="card-value">Pisces ☉</div>
+        <div class="card-sub">Leo ☽ · Aries ↑<br>Stellium: Sun + Mercury + Venus + Jupiter all in Pisces</div>
+      </div>
+      <div class="card card-red">
+        <div class="card-label">Chinese Zodiac</div>
+        <div class="card-value">Fire Tiger 🐯</div>
+        <div class="card-sub">Bing Yin 丙寅 · Yang Fire<br>Feb 9 1986 – Jan 28 1987</div>
+      </div>
+      <div class="card card-teal">
+        <div class="card-label">BaZi Day Master</div>
+        <div class="card-value">Bing Fire 丙</div>
+        <div class="card-sub">The Sun · Yang Fire<br>Pillar: Bing-Xu 丙戌 (Fire Dog)</div>
+      </div>
+    </div>
+
+    <div class="pillar-grid" style="margin-bottom:20px;">
+      <div class="pillar">
+        <div class="pillar-name">Year Pillar</div>
+        <div class="pillar-stem">丙 Bing</div>
+        <div class="pillar-branch">寅 Yin</div>
+        <div class="pillar-animal">🐯</div>
+        <div class="pillar-element">Yang Fire Tiger</div>
+        <span class="pillar-star star-red">Ancestry</span>
+      </div>
+      <div class="pillar">
+        <div class="pillar-name">Month Pillar</div>
+        <div class="pillar-stem">甲 Jia</div>
+        <div class="pillar-branch">寅 Yin</div>
+        <div class="pillar-animal">🐯</div>
+        <div class="pillar-element">Yang Wood Tiger</div>
+        <span class="pillar-star star-teal">Career</span>
+      </div>
+      <div class="pillar">
+        <div class="pillar-name">Day Pillar · Self</div>
+        <div class="pillar-stem">丙 Bing</div>
+        <div class="pillar-branch">戌 Xu</div>
+        <div class="pillar-animal">🐕</div>
+        <div class="pillar-element">Yang Fire Dog</div>
+        <span class="pillar-star star-red">Day Master</span>
+      </div>
+      <div class="pillar">
+        <div class="pillar-name">Hour Pillar</div>
+        <div class="pillar-stem">甲 Jia</div>
+        <div class="pillar-branch">辰 Chen</div>
+        <div class="pillar-animal">🐉</div>
+        <div class="pillar-element">Yang Wood Dragon</div>
+        <span class="pillar-star star-teal">Legacy</span>
+      </div>
+    </div>
+
+    <div class="section-eyebrow">Five Element Balance</div>
+    <div style="margin-bottom:20px;">
+      <div class="element-row">
+        <div class="element-name">Fire 火 — Dominant (self)</div>
+        <div class="element-track"><div class="element-fill" style="width:85%; background:#C94040;"></div></div>
+      </div>
+      <div class="element-row">
+        <div class="element-name">Wood 木 — Strong (resource)</div>
+        <div class="element-track"><div class="element-fill" style="width:65%; background:#3B8C3B;"></div></div>
+      </div>
+      <div class="element-row">
+        <div class="element-name">Earth 土 — Moderate (output)</div>
+        <div class="element-track"><div class="element-fill" style="width:40%; background:#8B6914;"></div></div>
+      </div>
+      <div class="element-row">
+        <div class="element-name">Metal 金 — Weak (wealth)</div>
+        <div class="element-track"><div class="element-fill" style="width:18%; background:#8A8A8A;"></div></div>
+      </div>
+      <div class="element-row">
+        <div class="element-name">Water 水 — Absent (authority)</div>
+        <div class="element-track"><div class="element-fill" style="width:6%; background:#2D5FA8;"></div></div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-label">Lucky Elements</div>
+        <div class="pills">
+          <span class="pill pill-red">Fire</span>
+          <span class="pill pill-green">Wood</span>
+        </div>
+        <div class="card-sub">Feed and strengthen the Bing Fire Day Master</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Challenging Elements</div>
+        <div class="pills">
+          <span class="pill pill-purple">Water</span>
+          <span class="pill pill-amber">Metal</span>
+        </div>
+        <div class="card-sub">Control or drain the Day Master</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Life Path Number</div>
+        <div class="card-value xl">5</div>
+        <div class="card-sub">Freedom · Adventure · Adaptability</div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="section-eyebrow">Overall Fortune Scores</div>
+    <div class="score-grid">
+      <div class="score-cell card"><div class="score-num">8.8</div><div class="score-label">Career</div></div>
+      <div class="score-cell card"><div class="score-num">7.8</div><div class="score-label">Wealth</div></div>
+      <div class="score-cell card"><div class="score-num">6.2</div><div class="score-label">Trading</div></div>
+      <div class="score-cell card"><div class="score-num">8.5</div><div class="score-label">Relationships</div></div>
+      <div class="score-cell card"><div class="score-num">8.8</div><div class="score-label">Family</div></div>
+      <div class="score-cell card"><div class="score-num">8.5</div><div class="score-label">2026 Overall</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ THE 3 SYSTEMS ════════════════════ -->
+<div id="panel-systems" class="panel">
+  <div class="section">
+    <div class="section-eyebrow">The Three Schools of Celestial Wisdom</div>
+    <div class="section-title">How the Systems Interact</div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-bottom:28px;">
+      <div class="card card-purple">
+        <div class="system-icon">🌍</div>
+        <div class="system-name" style="font-family:'Playfair Display',serif; font-size:18px; margin-bottom:8px;">Western Astrology</div>
+        <div style="font-size:12px; color:var(--slate2); line-height:1.6;">
+          <strong style="color:var(--paper); font-weight:500;">Origin:</strong> Greco-Babylonian, ~400 BC<br>
+          <strong style="color:var(--paper); font-weight:500;">Framework:</strong> Planetary positions mapped against the tropical zodiac at exact birth moment<br>
+          <strong style="color:var(--paper); font-weight:500;">Core tools:</strong> Sun sign, Moon sign, Rising sign, 12 Houses, planetary aspects<br>
+          <strong style="color:var(--paper); font-weight:500;">Reveals:</strong> Personality, emotional nature, life themes, relationship patterns<br>
+          <strong style="color:var(--paper); font-weight:500;">Time model:</strong> Transits — planets continuously move and activate natal chart points
+        </div>
+      </div>
+      <div class="card card-red">
+        <div class="system-icon">☯️</div>
+        <div class="system-name" style="font-family:'Playfair Display',serif; font-size:18px; margin-bottom:8px;">Chinese BaZi</div>
+        <div style="font-size:12px; color:var(--slate2); line-height:1.6;">
+          <strong style="color:var(--paper); font-weight:500;">Origin:</strong> China, Song Dynasty (~960–1279 AD)<br>
+          <strong style="color:var(--paper); font-weight:500;">Framework:</strong> Birth moment encoded as 8 Chinese characters via the solar calendar<br>
+          <strong style="color:var(--paper); font-weight:500;">Core tools:</strong> Four Pillars (Year/Month/Day/Hour), Five Elements, Ten Gods, Luck Pillars<br>
+          <strong style="color:var(--paper); font-weight:500;">Reveals:</strong> Destiny structure, elemental strengths/weaknesses, 10-year fortune cycles<br>
+          <strong style="color:var(--paper); font-weight:500;">Time model:</strong> Luck Pillars — 10-year cycles that overlay on the natal chart
+        </div>
+      </div>
+      <div class="card card-teal">
+        <div class="system-icon">🧭</div>
+        <div class="system-name" style="font-family:'Playfair Display',serif; font-size:18px; margin-bottom:8px;">Feng Shui</div>
+        <div style="font-size:12px; color:var(--slate2); line-height:1.6;">
+          <strong style="color:var(--paper); font-weight:500;">Origin:</strong> China, Han Dynasty (~202 BC–220 AD)<br>
+          <strong style="color:var(--paper); font-weight:500;">Framework:</strong> Environmental energy (Qi/Chi) management via spatial alignment<br>
+          <strong style="color:var(--paper); font-weight:500;">Core tools:</strong> Kua number, Eight Mansions, Flying Stars, Ba Gua map, compass<br>
+          <strong style="color:var(--paper); font-weight:500;">Reveals:</strong> Auspicious directions, home/office layout for wealth, health, relationships<br>
+          <strong style="color:var(--paper); font-weight:500;">Time model:</strong> Annual Flying Stars — energy shifts each year requiring re-optimisation
+        </div>
+      </div>
+    </div>
+
+    <div class="intersect-box">
+      <div class="intersect-title">Where the Three Systems Converge</div>
+      <div class="intersect-body">
+        All three systems share a common philosophical root: the universe operates on cyclical patterns of energy (Qi, celestial motion, elemental cycles) that imprint on a person at birth and continue to interact with their environment throughout life. Western astrology maps this through planetary positions; BaZi encodes it through elemental time characters; Feng Shui translates it into spatial environment. Used together, they create a layered portrait — Western reveals <em>who you are</em>, BaZi reveals <em>your timing</em>, and Feng Shui reveals <em>how to align your environment</em> with both.
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="section-eyebrow">System Comparison for This Chart</div>
+    <div style="overflow-x:auto; margin-top:16px;">
+      <table style="width:100%; border-collapse:collapse; font-size:12px;">
+        <thead>
+          <tr style="border-bottom:1px solid var(--border);">
+            <th style="text-align:left; padding:8px 12px; color:var(--gold); font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.1em; font-weight:400;">Domain</th>
+            <th style="text-align:left; padding:8px 12px; color:var(--purple-west-light); font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.1em; font-weight:400;">Western Says</th>
+            <th style="text-align:left; padding:8px 12px; color:var(--red-chi-light); font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.1em; font-weight:400;">BaZi Says</th>
+            <th style="text-align:left; padding:8px 12px; color:var(--teal-chi-light); font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.1em; font-weight:400;">Combined Verdict</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--border2);">
+            <td style="padding:10px 12px; color:var(--slate2);">Core Identity</td>
+            <td style="padding:10px 12px; color:rgba(247,243,236,0.8);">Pisces Sun — empathic, visionary, spiritual</td>
+            <td style="padding:10px 12px; color:rgba(247,243,236,0.8);">Bing Fire — radiant, generous, sun-like</td>
+            <td style="padding:10px 12px; color:var(--gold-light);">Luminous leader with deep emotional intelligence</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border2);">
+            <td style="padding:10px 12px; color:var(--slate2);">Career Peak</td>
+            <td style="padding:10px 12px; color:rgba(247,243,236,0.8);">Capricorn MC — authority builds in 40s+</td>
+            <td style="padding:10px 12px; color:rgba(247,243,236,0.8);">Month Pillar transition at 38–40 — recognition</td>
+            <td style="padding:10px 12px; color:var(--gold-light);">Strong convergence: 40s = prime career decade</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border2);">
+            <td style="padding:10px 12px; color:var(--slate2);">Wealth</td>
+            <td style="padding:10px 12px; color:rgba(247,243,236,0.8);">Venus exalted in Pisces (2nd house ruler) — strong</td>
+            <td style="padding:10px 12px; color:rgba(247,243,236,0.8);">Metal (Wealth) absent in chart — must cultivate</td>
+            <td style="padding:10px 12px; color:var(--gold-light);">Wealth through leadership and relationships; careful with speculation</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border2);">
+            <td style="padding:10px 12px; color:var(--slate2);">Trading/Speculation</td>
+            <td style="padding:10px 12px; color:rgba(247,243,236,0.8);">Pisces idealism + Aries impulsiveness = volatile</td>
+            <td style="padding:10px 12px; color:rgba(247,243,236,0.8);">Bing Fire gravitates to risky Indirect Wealth</td>
+            <td style="padding:10px 12px; color:#EF9A9A;">Both warn: structured, rule-based trading only</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border2);">
+            <td style="padding:10px 12px; color:var(--slate2);">Relationships</td>
+            <td style="padding:10px 12px; color:rgba(247,243,236,0.8);">Pisces idealism + Leo Moon pride = intense love</td>
+            <td style="padding:10px 12px; color:rgba(247,243,236,0.8);">Xu Dog spouse palace; Xin Metal = wife for male DM</td>
+            <td style="padding:10px 12px; color:var(--gold-light);">Deep devotion; needs a grounding, loyal wife</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border2);">
+            <td style="padding:10px 12px; color:var(--slate2);">Family</td>
+            <td style="padding:10px 12px; color:rgba(247,243,236,0.8);">Cancer 4th house — deeply home-rooted</td>
+            <td style="padding:10px 12px; color:rgba(247,243,236,0.8);">Tiger-Tiger Year/Month — strong ancestral energy</td>
+            <td style="padding:10px 12px; color:var(--gold-light);">Family is central; natural protector and provider</td>
+          </tr>
+          <tr>
+            <td style="padding:10px 12px; color:var(--slate2);">Environment</td>
+            <td style="padding:10px 12px; color:rgba(247,243,236,0.8);">Feng Shui not part of western system</td>
+            <td style="padding:10px 12px; color:rgba(247,243,236,0.8);">Fire element: South/Southeast sectors favoured</td>
+            <td style="padding:10px 12px; color:var(--gold-light);">Kua 2: face NE for wealth, W for health</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ WEALTH & TRADING ════════════════════ -->
+<div id="panel-wealth" class="panel">
+  <div class="section">
+    <div class="section-eyebrow">Wealth Analysis — All Systems</div>
+    <div class="section-title">Money, Fortune & Speculative Trading</div>
+
+    <!-- WESTERN -->
+    <div class="section-eyebrow" style="margin-top:0;">Western Astrology</div>
+
+    <div class="insight insight-purple" style="margin-bottom:10px;">
+      <h>Venus Exalted in Pisces — 2nd House Ruler</h>
+      <p>With Aries Rising, the 2nd house of money and material resources falls in Taurus, ruled by Venus. Venus sits at 13° Pisces — its sign of exaltation, the most powerful position in the zodiac for Venus. This is one of the strongest wealth indicators possible: the money house ruler sits in its exalted state, drawing resources, luxury, and financial comfort naturally. Material security generally follows this placement throughout life, especially through people-oriented work and creative enterprise.</p>
+    </div>
+
+    <div class="insight insight-gold" style="margin-bottom:10px;">
+      <h>Pisces Stellium — 4-Planet Wealth Paradox</h>
+      <p>Four planets in Pisces (Sun, Mercury, Venus, Jupiter) create extraordinary intuitive financial intelligence but an equally extraordinary vulnerability to idealistic financial decisions. Jupiter in Pisces is in its ancient ruling sign — it bestows genuine abundance and luck, but also inflation and over-confidence. Mercury in Pisces governs financial thinking with intuition over analysis. This chart can attract wealth effortlessly through vision and leadership, yet lose it through misplaced trust, over-generosity, or failure to manage detail.</p>
+    </div>
+
+    <div class="insight insight-amber" style="margin-bottom:20px;">
+      <h>Mars in Sagittarius — The Fortune Trigger</h>
+      <p>Mars governs the 8th house (other people's money, investments, windfalls) and 1st house energy from Sagittarius. This placement strongly favours wealth through bold, expansive moves — international ventures, high-stakes decisions, entrepreneurial risk. Financial breakthroughs are more likely from decisive action than conservative patience. Best financial results come linked to travel, aviation, education, strategy, or international markets.</p>
+    </div>
+
+    <hr class="div">
+    <!-- BAZI -->
+    <div class="section-eyebrow">BaZi Chinese Astrology</div>
+
+    <div class="insight insight-red" style="margin-bottom:10px;">
+      <h>Bing Fire Day Master — Metal is Wealth</h>
+      <p>In BaZi, wealth is the element the Day Master controls. For Bing Fire (Yang Fire), that element is Metal. Geng Metal (庚) = Indirect Wealth: large-scale assets, entrepreneurship, windfalls, risk-taking. Xin Metal (辛) = Direct Wealth: steady salary, earned income. The chart has almost no Metal in the Earthly Branches — wealth stars are "rootless," meaning wealth must be actively cultivated and maintained. Fire-dominant charts generate wealth through influence, leadership and their output, not passive accumulation.</p>
+    </div>
+
+    <div class="insight insight-teal" style="margin-bottom:10px;">
+      <h>Fire Tiger Lifetime Wealth Pattern</h>
+      <p>Chinese astrology confirms Fire Tigers enjoy generally good financial fortune across their lifetime. Early career can be financially uncertain; wealth accelerates steadily through the 30s and 40s as reputation compounds into income. The pattern is: earn through career advancement → wealth follows prestige. Surprises such as bonuses, rewards, and unexpected financial windfalls do appear throughout life. Long-term security is generally achievable with discipline.</p>
+    </div>
+
+    <div class="insight insight-gold" style="margin-bottom:20px;">
+      <h>BaZi Temperature Adjustment — Ren Water & Geng Metal needed</h>
+      <p>Classical BaZi texts (Qiong Tong Bao Jian) state: a Bing Fire Day Master born in the Tiger month requires Ren Water (壬水) as the primary Useful God and Geng Metal (庚金) as the supporting Useful God to be "wealthy and noble." Neither Ren Water nor Geng Metal appears on the Heavenly Stems of this chart — meaning wealth and nobility must be actively pursued rather than arriving automatically. Luck Pillars and years that bring Ren Water and Geng Metal energise the chart most powerfully.</p>
+    </div>
+
+    <hr class="div">
+    <!-- TRADING -->
+    <div class="section-eyebrow">Speculative Trading & Investment</div>
+
+    <div class="trading-verdict">
+      <div class="verdict-label">Combined System Verdict</div>
+      <div class="verdict-title">High Natural Appetite for Risk — Low Natural Risk Management</div>
+      <div class="verdict-body">
+        Both Western astrology and BaZi converge on the same theme: this chart has a powerful appetite for large, bold financial moves (Indirect Wealth energy, Mars in Sagittarius, Jupiter-amplified Pisces optimism, Aries boldness) combined with a structural weakness in the precise, analytical, disciplined qualities that make speculation consistently profitable over time. The trading instinct is there. The framework for managing it must be externally imposed.
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:16px;">
+      <div class="card">
+        <div class="card-label">Trading strengths (what the chart gives)</div>
+        <div style="margin-top:8px;">
+          <div class="insight insight-teal" style="margin-bottom:6px;"><h>Intuitive pattern reading</h><p>Pisces stellium creates exceptional market intuition — can feel momentum before it's visible in data. Empathic reading of crowd psychology.</p></div>
+          <div class="insight insight-teal" style="margin-bottom:6px;"><h>Bold conviction entries</h><p>Aries Rising + Mars in Sagittarius = decisive, high-conviction positioning. Can act when others hesitate.</p></div>
+          <div class="insight insight-teal"><h>Big-picture thinking</h><p>Bing Fire + Jupiter in Pisces = sees macro themes early. Better at directional bets than granular timing.</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">Trading vulnerabilities (what the chart lacks)</div>
+        <div style="margin-top:8px;">
+          <div class="insight insight-red" style="margin-bottom:6px;"><h>Impulsiveness under pressure</h><p>Aries Moon + Bing Fire impulsiveness = FOMO entries and revenge trading. Emotions override systems when trades go wrong.</p></div>
+          <div class="insight insight-red" style="margin-bottom:6px;"><h>Detail blindness</h><p>Pisces energy avoids fine print. BaZi confirms: Bing Fire "melts" Xin Metal (precise direct wealth). Risk management rules get skipped.</p></div>
+          <div class="insight insight-red"><h>Overconfidence in good periods</h><p>Jupiter in Pisces + Yang Fire optimism = position sizing grows too large when on a winning streak. Drawdowns are larger than necessary.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      ⚠️ <strong style="color:var(--paper);">BaZi classical warning:</strong> Bing Fire Day Masters are "focused on grand, risky ventures (Indirect Wealth) rather than patient, steady accumulation (Direct Wealth), which can lead to instability." High risk-reward trades feel natural — but the chart needs external rules to prevent outsized losses.
+    </div>
+
+    <div class="good-box">
+      ✓ <strong style="color:var(--paper);">What works:</strong> Rule-based, systematic trading strategies (like 0DTE options with defined risk parameters and time filters) align well with this chart's strengths — intuition for direction, bold execution — while the external rules compensate for the chart's impulsive and detail-averse tendencies. Structure is the antidote.
+    </div>
+
+    <div class="section-eyebrow" style="margin-top:20px;">Best & Worst Trading Conditions (BaZi)</div>
+    <div class="grid-2">
+      <div class="card card-teal">
+        <div class="card-label">Favourable trading years/months</div>
+        <div style="margin-top:8px;" class="pills">
+          <span class="pill pill-red">Fire years</span>
+          <span class="pill pill-green">Wood years</span>
+          <span class="pill pill-gold">Horse years (2026)</span>
+          <span class="pill pill-gold">Tiger months</span>
+        </div>
+        <div class="card-sub" style="margin-top:8px;">Fire and Wood elements strengthen the Day Master — more confident, decisive decision-making. 2026 Fire Horse is particularly strong for Bing Fire.</div>
+      </div>
+      <div class="card card-red">
+        <div class="card-label">Challenging trading years/months</div>
+        <div style="margin-top:8px;" class="pills">
+          <span class="pill pill-purple">Water years</span>
+          <span class="pill pill-amber">Metal years</span>
+          <span class="pill pill-red">Monkey years (clash)</span>
+          <span class="pill pill-red">Snake years (harm)</span>
+        </div>
+        <div class="card-sub" style="margin-top:8px;">Water controls Fire (authority suppresses self). Metal cycles drain output energy. These periods carry heightened trading risk — reduce position sizes.</div>
+      </div>
+    </div>
+
+    <hr class="div">
+    <div class="section-eyebrow">Wealth Scores</div>
+    <div class="meter-row"><span class="meter-label">Earning potential</span><div class="meter-track"><div class="meter-fill" style="width:85%; background:#4DB6AC;"></div></div><span class="meter-val">8.5</span></div>
+    <div class="meter-row"><span class="meter-label">Wealth accumulation</span><div class="meter-track"><div class="meter-fill" style="width:65%; background:#E8A835;"></div></div><span class="meter-val">6.5</span></div>
+    <div class="meter-row"><span class="meter-label">Trading aptitude</span><div class="meter-track"><div class="meter-fill" style="width:62%; background:#C94040;"></div></div><span class="meter-val">6.2</span></div>
+    <div class="meter-row"><span class="meter-label">Investment discipline</span><div class="meter-track"><div class="meter-fill" style="width:55%; background:#C94040;"></div></div><span class="meter-val">5.5</span></div>
+    <div class="meter-row"><span class="meter-label">Long-term security</span><div class="meter-track"><div class="meter-fill" style="width:75%; background:#4DB6AC;"></div></div><span class="meter-val">7.5</span></div>
+    <div class="meter-row"><span class="meter-label">Windfall / luck</span><div class="meter-track"><div class="meter-fill" style="width:70%; background:#E8A835;"></div></div><span class="meter-val">7.0</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ CAREER ════════════════════ -->
+<div id="panel-career" class="panel">
+  <div class="section">
+    <div class="section-eyebrow">Career Analysis — All Systems</div>
+    <div class="section-title">Vocation, Purpose & Professional Path</div>
+
+    <div class="insight insight-purple"><h>Capricorn Midheaven — Authority Earned Over Time</h><p>With Aries Rising at ~28°, the Midheaven (career apex, public reputation) lands in Capricorn — ruled by Saturn. This is one of the most powerful career placements: ambition is real, authority is coveted, and reputation is built brick by brick over decades. Capricorn MC people peak professionally in their 40s and beyond, earning durability and institutional credibility rather than fast fame. Saturn rewards patience — and this chart has Saturn in the career-oriented 9th house in Sagittarius, adding international scope to professional ambitions.</p></div>
+
+    <div class="insight insight-gold"><h>4-Planet Pisces Stellium — Visionary Leadership</h><p>Sun, Mercury, Venus, and Jupiter all in Pisces point toward careers requiring empathy, intuition, creative vision, and the ability to read people and markets. Exceptional for roles in leadership where emotional intelligence is a competitive advantage. Mercury in Pisces communicates through feeling and metaphor — powerful in persuasion, inspiration, and storytelling. Jupiter expands every professional domain it touches — biggest success comes where genuine passion and expertise intersect.</p></div>
+
+    <div class="insight insight-amber"><h>Mars + Saturn + Uranus in Sagittarius — The High-Stakes Operator</h><p>Three planets in Sagittarius governs the 9th house of long-distance, foreign affairs, strategy, philosophy, and bold enterprise. This signature appears frequently in pilots, military officers, international executives, financial traders, sports professionals, and entrepreneurs — roles that combine risk, mastery, mobility, and freedom. Mars drives execution; Saturn demands genuine mastery; Uranus disrupts established paradigms. Together: the professional disruptor with deep expertise.</p></div>
+
+    <div class="insight insight-teal"><h>Bing Fire Day Master — Born for Public Influence</h><p>In BaZi, Bing Fire is the sun: radiant, central, visible to all. Bing Fire career archetypes include executives, public figures, educators, mentors, leaders, visionaries, and media personalities. They thrive when their work is seen and valued widely. They struggle with subordinate roles, micromanagement, or working in obscurity. The Tiger month carries the Academic Star (Xue Tang) — high intellectual capacity, love of credentials, and strong affinity for specialised expertise that compounds career authority.</p></div>
+
+    <div class="insight insight-red"><h>Fire Tiger Career Pattern — The Long Arc</h><p>Fire Tigers work diligently and accumulate experience systematically. Career improves steadily through the 30s and accelerates in the 40s as reputation and network compound. Supervisors and institutional leadership recognise and promote them. They achieve management and leadership positions naturally. Best in roles with decision-making autonomy — entrepreneurship is viable but early ventures may fail before mid-career success stabilises. The professional reputation becomes the most valuable career asset after 40.</p></div>
+
+    <div class="section-eyebrow" style="margin-top:20px;">Best Career Domains</div>
+    <div class="pills" style="margin-bottom:20px;">
+      <span class="pill pill-gold">Aviation / Transport</span>
+      <span class="pill pill-gold">Executive Leadership</span>
+      <span class="pill pill-gold">Finance / Strategy</span>
+      <span class="pill pill-green">Education / Mentorship</span>
+      <span class="pill pill-green">Creative Direction</span>
+      <span class="pill pill-green">Entrepreneurship</span>
+      <span class="pill pill-purple">International Business</span>
+      <span class="pill pill-purple">Advisory / Consulting</span>
+      <span class="pill pill-amber">Media / Public Speaking</span>
+      <span class="pill pill-amber">Research / Analysis</span>
+    </div>
+
+    <div class="good-box">✓ <strong style="color:var(--paper);">Career timing:</strong> Ages 38–48 are the most important professional decade. BaZi Month Pillar transition at ~40 brings reputation consolidation and authority expansion. Saturn's transit through the Pisces stellium (2023–25) restructured identity and purpose — that pressure transforms into career clarity and momentum from 2026 onward.</div>
+
+    <hr class="div">
+    <div class="section-eyebrow">Career Scores</div>
+    <div class="meter-row"><span class="meter-label">Leadership ability</span><div class="meter-track"><div class="meter-fill" style="width:92%; background:#9C8FD0;"></div></div><span class="meter-val">9.2</span></div>
+    <div class="meter-row"><span class="meter-label">Career advancement</span><div class="meter-track"><div class="meter-fill" style="width:85%; background:#4DB6AC;"></div></div><span class="meter-val">8.5</span></div>
+    <div class="meter-row"><span class="meter-label">Entrepreneurial success</span><div class="meter-track"><div class="meter-fill" style="width:78%; background:#E8A835;"></div></div><span class="meter-val">7.8</span></div>
+    <div class="meter-row"><span class="meter-label">Professional reputation</span><div class="meter-track"><div class="meter-fill" style="width:90%; background:#9C8FD0;"></div></div><span class="meter-val">9.0</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ RELATIONSHIPS ════════════════════ -->
+<div id="panel-relationships" class="panel">
+  <div class="section">
+    <div class="section-eyebrow">Relationships — All Systems</div>
+    <div class="section-title">Love, Romance & Partnership</div>
+
+    <div class="insight insight-purple"><h>Pisces Sun — The Soulmate Seeker</h><p>Pisces in love seeks nothing less than a transcendent connection — ordinary relationships feel insufficient. Deeply empathetic, romantically idealistic, and spiritually oriented. Venus in Pisces (exalted) amplifies this to its maximum: extraordinarily loving, completely devoted, genuinely selfless. The shadow side is boundary dissolution — a tendency to idealise partners and be disappointed by reality, or to remain in draining relationships out of compassion and loyalty. Financial vulnerability also appears in love contexts — can be taken advantage of emotionally and materially by manipulative partners.</p></div>
+
+    <div class="insight insight-amber"><h>Leo Moon — The Proud, Devoted Partner</h><p>The emotional self needs appreciation, recognition, and to feel uniquely special in any relationship. Leo Moon gives and gives abundantly — but requires genuine reciprocation. Being ignored or taken for granted triggers deep wounds. In long-term partnerships, this person brings warmth, generosity, playfulness, and unwavering loyalty — but also pride that can make conflict resolution difficult. Criticism must be delivered carefully; disrespect triggers strong reactions. Partners who truly see, celebrate, and honour them receive a lifetime of devotion.</p></div>
+
+    <div class="insight insight-teal"><h>BaZi Spouse Palace: Xu Dog (戌) — Wife's Archetype</h><p>The Day Branch Xu (Dog) is the "spouse palace" in BaZi and for a male Day Master represents the wife's archetype. Dog energy: loyal, hardworking, ethical, emotionally stable, and practically reliable. For a male Bing Fire, Xin Metal (Direct Wealth) also represents the wife — and the natural Bing-Xin combination (丙辛合) creates an instinctive magnetic pull toward refined, detail-oriented women who complement his grand, radiant nature. The ideal partner is grounded, trustworthy, and supportive of his vision and ambitions. The Dog's San He compatibility with Tiger and Horse reinforces natural affinity with partners born in these years.</p></div>
+
+    <div class="insight insight-red"><h>Fire Tiger Love Pattern — The Fiercely Loyal Man</h><p>Fire Tiger men love with extraordinary intensity and fierce loyalty. Once committed, he is deeply protective and devoted — a natural provider who shields those he loves. However, in early life he can set unrealistically high standards and may encounter disappointment or manipulation before finding the right match. Married Fire Tiger men sometimes neglect creating romance and surprise — the practical provider instinct can leave a wife emotionally unfulfilled even when materially well cared-for. Conscious cultivation of warmth, tenderness, and spontaneity is the key growth edge in long-term relationships.</p></div>
+
+    <div class="grid-2" style="margin-top:20px; margin-bottom:16px;">
+      <div class="card">
+        <div class="card-label">Best partner matches (western)</div>
+        <div class="pills" style="margin-top:8px;">
+          <span class="pill pill-green">Cancer</span>
+          <span class="pill pill-green">Scorpio</span>
+          <span class="pill pill-green">Capricorn</span>
+          <span class="pill pill-green">Taurus</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">Best partner matches (Chinese)</div>
+        <div class="pills" style="margin-top:8px;">
+          <span class="pill pill-green">Horse 午</span>
+          <span class="pill pill-green">Dog 戌</span>
+          <span class="pill pill-green">Rabbit 卯</span>
+          <span class="pill pill-green">Pig 亥</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">Challenging matches (western)</div>
+        <div class="pills" style="margin-top:8px;">
+          <span class="pill pill-red">Gemini</span>
+          <span class="pill pill-red">Sagittarius</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">Challenging matches (Chinese)</div>
+        <div class="pills" style="margin-top:8px;">
+          <span class="pill pill-red">Monkey 申</span>
+          <span class="pill pill-red">Snake 巳</span>
+          <span class="pill pill-amber">Dragon 辰</span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+    <div class="section-eyebrow">Relationship Scores</div>
+    <div class="meter-row"><span class="meter-label">Romantic depth</span><div class="meter-track"><div class="meter-fill" style="width:92%; background:#D4537E;"></div></div><span class="meter-val">9.2</span></div>
+    <div class="meter-row"><span class="meter-label">Long-term loyalty</span><div class="meter-track"><div class="meter-fill" style="width:88%; background:#9C8FD0;"></div></div><span class="meter-val">8.8</span></div>
+    <div class="meter-row"><span class="meter-label">Emotional expressiveness</span><div class="meter-track"><div class="meter-fill" style="width:85%; background:#E8A835;"></div></div><span class="meter-val">8.5</span></div>
+    <div class="meter-row"><span class="meter-label">Conflict resolution</span><div class="meter-track"><div class="meter-fill" style="width:62%; background:#C94040;"></div></div><span class="meter-val">6.2</span></div>
+    <div class="meter-row"><span class="meter-label">Boundary-setting</span><div class="meter-track"><div class="meter-fill" style="width:55%; background:#C94040;"></div></div><span class="meter-val">5.5</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ FAMILY ════════════════════ -->
+<div id="panel-family" class="panel">
+  <div class="section">
+    <div class="section-eyebrow">Family Analysis — All Systems</div>
+    <div class="section-title">Home, Roots & Legacy</div>
+
+    <div class="insight insight-purple"><h>Cancer 4th House — The Emotional Anchor</h><p>With Aries Rising, the 4th house of home, roots, and family falls in Cancer — the sign that most naturally embodies nurturing, belonging, and ancestral connection. This is an extremely powerful family placement. Home is not merely a physical space — it is the emotional core of identity and a sanctuary he instinctively protects. Deep psychological attachment to roots and ancestry. He likely serves as the protective pillar of his family unit — the man others lean on for stability and provision.</p></div>
+
+    <div class="insight insight-gold"><h>Leo Moon — The Proud Family Leader</h><p>Leo Moon people are intensely proud of their family and children, giving abundantly and expecting respect and appreciation in return. As a parent or family figure, they are warm, generous, and playful — creating a home environment that feels both safe and celebratory. Fiercely protective of those they love. The shadow: expectations of appreciation within the family can create hurt when family members don't acknowledge sacrifice. Conscious gratitude exchange strengthens family bonds.</p></div>
+
+    <div class="insight insight-teal"><h>BaZi Year + Month: Double Tiger — Ancestral Energy</h><p>The Year Pillar (Bing-Yin / Fire Tiger) governs childhood and ancestral environment. The Month Pillar (Jia-Yin / Wood Tiger) governs the parental relationship and career. Both sharing the Tiger (Yin) Earthly Branch is rare — it creates double Tiger energy in the chart's core structure, indicating a particularly vital, energetic, and legacy-conscious family background. Wood feeds Fire — supportive parental and sibling relationships that actively energised personal growth and ambition.</p></div>
+
+    <div class="insight insight-red"><h>Hour Pillar: Jia-Chen (Wood Dragon) — Children & Legacy</h><p>The Hour Pillar governs children and the legacy of later life (age 49+). The Dragon (辰) branch is one of the most auspicious in Chinese astrology — a power symbol carrying hidden Water and Earth. Jia Wood (Yang Wood) feeds the Bing Fire Day Master directly. This suggests children who are strong, independent, and who ultimately contribute to the parent's legacy rather than diminish it. Later life is enriched by family bonds and the fruits of long-term commitments made in earlier decades.</p></div>
+
+    <div class="insight insight-amber"><h>Fire Tiger Family Disposition</h><p>Fire Tigers generally maintain harmonious family relationships and cherish family unity. Natural instinct to provide, protect, and lead within the family structure. The key growth area is time and emotional presence — career ambition can create physical or emotional distance from family. Consciously prioritising family quality time, especially in high-career-pressure periods, prevents long-term relationship drift that can be difficult to reverse.</p></div>
+
+    <hr class="div">
+    <div class="section-eyebrow">Family Scores</div>
+    <div class="meter-row"><span class="meter-label">Family devotion</span><div class="meter-track"><div class="meter-fill" style="width:90%; background:#4DB6AC;"></div></div><span class="meter-val">9.0</span></div>
+    <div class="meter-row"><span class="meter-label">Parenting quality</span><div class="meter-track"><div class="meter-fill" style="width:88%; background:#9C8FD0;"></div></div><span class="meter-val">8.8</span></div>
+    <div class="meter-row"><span class="meter-label">Family harmony</span><div class="meter-track"><div class="meter-fill" style="width:78%; background:#E8A835;"></div></div><span class="meter-val">7.8</span></div>
+    <div class="meter-row"><span class="meter-label">Emotional availability</span><div class="meter-track"><div class="meter-fill" style="width:68%; background:#C94040;"></div></div><span class="meter-val">6.8</span></div>
+    <div class="meter-row"><span class="meter-label">Legacy building</span><div class="meter-track"><div class="meter-fill" style="width:85%; background:#4DB6AC;"></div></div><span class="meter-val">8.5</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════ FENG SHUI ════════════════════ -->
+<div id="panel-fengshui" class="panel">
+  <div class="section">
+    <div class="section-eyebrow">Feng Shui — Personal Energy Map</div>
+    <div class="section-title">Kua Number, Directions & Environment</div>
+
+    <div style="margin-bottom:20px;">
+      <div class="card card-gold">
+        <div class="card-label">Kua Number — Male</div>
+        <div class="card-value xl">2 → Kun 坤</div>
+        <div class="card-sub">West Group · Earth element · Mountain archetype<br>Formula: (8 + 6 = 14 → 1+4 = 5 → male charts: 5 defaults to Kua 2)</div>
+      </div>
+    </div>
+
+    <div class="section-eyebrow">Lucky Directions — Kua 2</div>
+    <div class="compass-grid">
+      <div class="compass-dir compass-good"><div class="compass-dir-title">Northeast 🔱 Sheng Qi</div><div class="compass-dir-sub">Wealth & prosperity · Face this direction at work/desk</div></div>
+      <div class="compass-dir compass-good"><div class="compass-dir-title">West 🏥 Tian Yi</div><div class="compass-dir-sub">Health & healing · Sleep with head pointing West</div></div>
+      <div class="compass-dir compass-good"><div class="compass-dir-title">Northwest 💑 Nian Yin</div><div class="compass-dir-sub">Relationships & love · Bedroom entrance ideally here</div></div>
+      <div class="compass-dir compass-good"><div class="compass-dir-title">Southwest 🌱 Fu Wei</div><div class="compass-dir-sub">Personal growth & wisdom · Study/meditation space</div></div>
+    </div>
+
+    <div class="section-eyebrow" style="margin-top:20px;">Directions to Avoid — Kua 2</div>
+    <div class="compass-grid">
+      <div class="compass-dir compass-bad"><div class="compass-dir-title">East — Huo Hai</div><div class="compass-dir-sub">Bad luck · Avoid front door facing East</div></div>
+      <div class="compass-dir compass-bad"><div class="compass-dir-title">Southeast — Wu Gui</div><div class="compass-dir-sub">Five ghosts · Avoid bedroom in this sector</div></div>
+      <div class="compass-dir compass-bad"><div class="compass-dir-title">South — Liu Sha</div><div class="compass-dir-sub">Six killings · Avoid main working desk facing South</div></div>
+      <div class="compass-dir compass-bad"><div class="compass-dir-title">North — Jue Ming ⚠️</div><div class="compass-dir-sub">Total loss — worst direction. Never sleep with head pointing North</div></div>
+    </div>
+
+    <hr class="div">
+
+    <div class="section-eyebrow">BaZi Element Feng Shui — Fire Tiger</div>
+    <div class="grid-2">
+      <div class="card card-teal">
+        <div class="card-label">Auspicious Feng Shui sectors (BaZi)</div>
+        <div class="pills" style="margin-top:8px;">
+          <span class="pill pill-red">South (Fire)</span>
+          <span class="pill pill-amber">Southeast (Wood → Fire)</span>
+          <span class="pill pill-red">Southwest (warm Earth)</span>
+        </div>
+        <div class="card-sub" style="margin-top:8px;">Fire and Wood sectors energise the Bing Fire Day Master. Place important items, workspaces, and symbolic objects in these areas.</div>
+      </div>
+      <div class="card card-red">
+        <div class="card-label">Sectors to remedy or neutralise</div>
+        <div class="pills" style="margin-top:8px;">
+          <span class="pill pill-purple">North (Water)</span>
+          <span class="pill pill-amber">West/NW (Metal)</span>
+        </div>
+        <div class="card-sub" style="margin-top:8px;">Water suppresses Fire; Metal drains Fire output. Use Earth elements (ceramics, crystals) to buffer these sectors. Avoid spending extended time facing these directions.</div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="section-eyebrow">Practical Feng Shui Applications</div>
+    <div class="insight insight-gold"><h>Work Desk</h><p>Face Northeast for maximum wealth and career Qi. If Northeast is not possible, face West (health and clarity). Never sit with your back to a door — position the desk so the entrance is visible from a diagonal angle.</p></div>
+    <div class="insight insight-teal"><h>Bedroom</h><p>Sleep with the top of your head pointing West (Tian Yi / health direction). Keep the bedroom in the Northwest sector of the home if possible (Nian Yin / relationships). Remove water features and electronics from the bedroom — Water energy suppresses the Fire Day Master's rest and recovery.</p></div>
+    <div class="insight insight-amber"><h>Home Office / Study</h><p>Activate the Northeast sector of the home for wealth. Place a desk or significant work area here. Use Wood element decor (plants, wooden furniture) in the Southeast to feed the Fire element. Avoid metal-heavy decor in the workspace.</p></div>
+    <div class="insight insight-red"><h>2026 Annual Flying Stars</h><p>In 2026, the annual wealth star (Prosperity Star 8) flies to the South sector of any space — activate this with lighting, activity, and movement. The annual conflict star visits the East — avoid renovations or major disturbances in the East sector of the home or office in 2026.</p></div>
+  </div>
+</div>
+
+<!-- ════════════════════ 2026 FORECAST ════════════════════ -->
+<div id="panel-forecast" class="panel">
+  <div class="section">
+    <div class="section-eyebrow">Annual Forecast — Bing Wu Year</div>
+    <div class="section-title">2026 at Age 40 — The Convergence Year</div>
+
+    <div class="card card-gold" style="margin-bottom:20px; padding:20px;">
+      <div style="font-family:'Playfair Display',serif; font-size:18px; color:var(--gold-light); margin-bottom:10px;">Tiger–Horse Harmony 寅午合 — Year of Activation</div>
+      <div style="font-size:13px; color:rgba(247,243,236,0.8); line-height:1.7;">The Fire Horse year (Bing Wu 丙午) creates a Tiger–Horse San He (三合) partial harmony with the natal Tiger year pillar. This is one of the most auspicious alignment patterns for the 1986 Fire Tiger. The "Three Platforms" (三台) auspicious star activates, supporting recognition, elevation, and public advancement. Combined with the Western chart's Jupiter in Cancer trine to Pisces planets, and Saturn ending its restructuring transit — 2026 is genuinely one of the most significant years in the decade. Age 40 marks the BaZi transition from Month Pillar governance to Day Pillar governance — a fundamental shift in life focus from external career building to inner authority and legacy creation.</div>
+    </div>
+
+    <div class="insight insight-teal"><h>Career & Status — Breakthrough Year</h><p>Leadership recognition is strong across all systems. Promotions, expanded responsibilities, or significant new high-visibility opportunities are well-starred. The Fire-on-Fire resonance creates strong personal momentum — but also intensifies competition. From June onward, credentials, professional reputation, and institutional recognition amplify influence significantly. Best strategy: be visible and active in the first half of the year, then consolidate gains in Q4. Avoid internal workplace politics — results speak louder this year.</p></div>
+
+    <div class="insight insight-amber"><h>Wealth & Trading — Positive with Critical Caution</h><p>Income grows through career advancement — salary elevation and role-linked financial improvement are the primary wealth drivers. For trading and investment: 2026 is a Rob Wealth year for Bing Fire Day Masters (another Bing Fire appears in the annual stem). BaZi texts warn: "Rob Wealth seizes wealth — financial disputes and partner-driven losses become more likely." 2026 is a high-energy year for trading activity but NOT a year to dramatically increase risk — disputes over money or partnerships are elevated. Maintain strict position discipline. Separate personal and business finances clearly. Avoid speculative ventures without defined risk limits.</p></div>
+
+    <div class="insight insight-purple"><h>Relationships — Depth Over Drama</h><p>Married: Career intensity in 2026 risks spilling over into home life. His wife needs genuine emotional presence, not just material provision. Consciously protecting relationship quality during August–October (peak career friction) is essential. Single: spring (March–May) and autumn (September–October) are peak windows for meeting compatible, career-oriented, grounded women — often through professional networks or collaborative contexts.</p></div>
+
+    <div class="insight insight-red"><h>Family — Stable and Growing</h><p>Family life is generally warm and stable. Tiger–Horse harmony brings cooperative, forward-looking energy to the home. This is a strong year for family planning — property acquisition, long-term financial planning, children's education decisions. Avoid letting work pressure create emotional distance at home during Q3 (August–October) when career tensions peak. Quality family time is a meaningful buffer against the year's competitive pressure.</p></div>
+
+    <div class="insight insight-gold"><h>Western Transits — Saturn Releases, Jupiter Opens</h><p>Saturn's demanding transit through the Pisces stellium (which restructured identity, values, and direction from 2023–2025) begins to lift. This feels like emerging from a chrysalis — clarity about who you are and what you want replaces the confusion and restriction of recent years. Jupiter in Cancer forms a beautifully flowing trine to all four natal Pisces planets — expanding family, home, emotional wellbeing, and creative expression. Neptune deepens spiritual clarity and visionary capacity. The Capricorn Midheaven continues consolidating professional authority through its Saturn-ruled slow ascent.</p></div>
+
+    <hr class="div">
+
+    <div class="section-eyebrow">2026 Monthly Rhythm</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">Jan – Mar · Early Year</div><div class="tl-text">Strategic setup. New project initiation is well-starred. Career positioning for the year. Investment: cautious hold — observe market structure before committing.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">Apr – Jun · Spring Activation</div><div class="tl-text">Peak relationship opportunity for singles. Career momentum accelerates. Financial opportunities emerge — evaluate carefully before committing capital. Best months for bold career moves.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">Jun – Jul · Credential Peak</div><div class="tl-text">Professional reputation and credentials reach maximum visibility. Ideal window for public presentations, high-stakes meetings, promotions, and recognition. Seize this window.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">Aug – Oct · Friction Zone ⚠️</div><div class="tl-text">Career tensions and financial caution. Interpersonal conflicts more likely. Reduce trading risk in this window. Protect key relationships actively. Do not make major irreversible financial or career decisions during this period.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">Nov – Dec · Year Consolidation</div><div class="tl-text">Gains solidify. Excellent for year-end review, strategic planning, and relationship strengthening. Health focus: rest and recovery are investment, not luxury.</div></div>
+    </div>
+
+    <hr class="div">
+    <div class="section-eyebrow">2026 Fortune Scores</div>
+    <div class="meter-row"><span class="meter-label">Overall fortune</span><div class="meter-track"><div class="meter-fill" style="width:85%; background:#C9A84C;"></div></div><span class="meter-val">8.5</span></div>
+    <div class="meter-row"><span class="meter-label">Career / Status</span><div class="meter-track"><div class="meter-fill" style="width:90%; background:#4DB6AC;"></div></div><span class="meter-val">9.0</span></div>
+    <div class="meter-row"><span class="meter-label">Wealth (earned)</span><div class="meter-track"><div class="meter-fill" style="width:78%; background:#E8A835;"></div></div><span class="meter-val">7.8</span></div>
+    <div class="meter-row"><span class="meter-label">Trading / Speculation</span><div class="meter-track"><div class="meter-fill" style="width:58%; background:#C94040;"></div></div><span class="meter-val">5.8</span></div>
+    <div class="meter-row"><span class="meter-label">Relationships</span><div class="meter-track"><div class="meter-fill" style="width:78%; background:#D4537E;"></div></div><span class="meter-val">7.8</span></div>
+    <div class="meter-row"><span class="meter-label">Family</span><div class="meter-track"><div class="meter-fill" style="width:82%; background:#4DB6AC;"></div></div><span class="meter-val">8.2</span></div>
+    <div class="meter-row"><span class="meter-label">Health</span><div class="meter-track"><div class="meter-fill" style="width:70%; background:#E8A835;"></div></div><span class="meter-val">7.0</span></div>
+  </div>
+</div>
+
+
+<!-- ════════════════════ 2027 FORECAST ════════════════════ -->
+<div id="panel-forecast2027" class="panel">
+  <div class="section">
+    <div class="section-eyebrow">Annual Forecast — Ding Wei Year</div>
+    <div class="section-title">2027 at Age 41 — The Year of Consolidation</div>
+
+    <div class="card card-teal" style="margin-bottom:20px; padding:20px;">
+      <div style="font-family:'Playfair Display',serif; font-size:18px; color:#4DB6AC; margin-bottom:10px;">Ding Wei 丁未 · Yin Fire Goat · Feb 6 2027 – Jan 25 2028</div>
+      <div style="font-size:13px; color:rgba(247,243,236,0.8); line-height:1.7;">After the explosive, high-stakes energy of the Fire Horse year (2026), the Fire Goat year (丁未) brings a dramatically different tone. Yin Fire (丁) is the candle flame versus Yang Fire's blazing sun — warmer, gentler, more inward. The Goat (未/Wei) is an Earth branch that contains hidden Ding Fire, Yi Wood, and Ji Earth — making it quietly supportive of Fire charts. For the Fire Tiger born in 1986, the Goat year is neither a clash nor a direct harmony, but a year of creative consolidation, emotional depth, and quiet authority — the harvest phase that follows 2026's bold planting. The Tiger-Goat relationship is moderate: not hostile, not amplifying. <strong style="color:var(--paper);">2027 rewards patience, depth, and relationship-building over aggression and expansion.</strong></div>
+    </div>
+
+    <!-- BaZi Analysis -->
+    <div class="section-eyebrow">BaZi Analysis — Ding Wei vs Bing Fire Day Master</div>
+
+    <div class="insight insight-amber"><h>Ding Fire Year Stem — The Companion Star (Yin Fire)</h><p>For a Bing Fire Day Master, Ding Fire (丁) represents the Rob Wealth / Companion star — a sister energy that both supports and competes. Unlike 2026's Rob Wealth dynamic which created financial volatility and competition, 2027's Ding Fire is Yin — softer, more cooperative. The classical texts note that Bing and Ding Fire can work together harmoniously when Ding does not directly threaten Bing's territory. This year, the Companion star energy manifests more as collaborative partnerships and teamwork rather than aggressive rivalry. However, financial disputes with partners or close colleagues remain a watchpoint — never rely on handshakes alone.</p></div>
+
+    <div class="insight insight-teal"><h>Wei (Goat) Earth Branch — Hidden Support for Fire</h><p>The Goat (未) Earthly Branch contains three hidden elements: Ding Fire (the same Companion/Rob Wealth), Yi Wood (Indirect Resource — nourishment, learning, mentorship), and Ji Earth (Eating God — creativity, expression, output). For Bing Fire, this hidden Yi Wood is auspicious — it feeds the Day Master from within the year's branch, providing a quiet but consistent source of support. Ji Earth (Eating God) encourages creative output, skills-based income, and finding professional satisfaction through genuine craft and expertise. This is a year to deepen and express — not just to expand.</p></div>
+
+    <div class="insight insight-gold"><h>Tiger-Goat Interaction — Average Harmony, Moderate Year</h><p>In Chinese zodiac dynamics, Tiger (寅) and Goat (未) do not form a strong San He harmony, Liu He alliance, or direct clash. Their relationship is neutral to slightly conflicting — the Goat's gentle Earth energy can feel constraining to the Tiger's Yang Fire boldness. Chinese astrology describes 2027 for Tigers as "average fortune, requiring effort to achieve success." This doesn't mean misfortune — it means the automatic tailwind of 2026 is gone. Results in 2027 proportionally reflect the quality of effort invested, without the dramatic acceleration or dramatic risk of a peak year.</p></div>
+
+    <hr class="div">
+
+    <!-- DOMAIN DEEP DIVES -->
+    <div class="section-eyebrow">Career — 2027</div>
+
+    <div class="insight insight-teal"><h>Consolidation After the Peak — Building Institutional Authority</h><p>2027 is not a breakthrough year — it's the year where 2026's breakthroughs are institutionalised and made permanent. Career recognition continues but arrives through steady, demonstrated competence rather than dramatic moments. Tigers benefit from dynamic energy in 2027, with career advancements coming from smart risks and their natural courage leading to successful ventures and new leadership roles. The Capricorn Midheaven's slow Saturn arc continues consolidating long-term professional authority. This is an ideal year to formalise what was informally gained in 2026 — titles, credentials, written agreements, structural responsibilities.</p></div>
+
+    <div class="insight insight-purple"><h>Western Transits — Jupiter Moves to Leo (mid-2027)</h><p>Jupiter enters Leo around mid-2027, lighting up the natal Leo Moon directly. This is a powerfully personal transit — emotional expansion, creative boldness, and recognition of personal contributions. The Leo Moon, which craves appreciation and visibility, receives a Jupiter blessing: opportunities to be seen, celebrated, and rewarded for genuine talent and leadership. Career moments in Q3 2027 (July–September) carry outsized impact — put yourself forward deliberately in this window. Public speaking, leadership demonstrations, and creative presentations perform especially well.</p></div>
+
+    <div class="good-box">✓ <strong style="color:var(--paper);">Best career strategy for 2027:</strong> Depth over breadth. Complete what was started in 2026 rather than launching major new initiatives. Build institutional relationships and documentation of achievements. The year rewards those who follow through, not just those who begin boldly.</div>
+
+    <hr class="div">
+    <div class="section-eyebrow">Wealth & Trading — 2027</div>
+
+    <div class="insight insight-amber"><h>Ding Fire Year — Softer Financial Dynamics Than 2026</h><p>The financial climate of 2027 is calmer and more manageable than 2026's volatile Rob Wealth environment. 2026 and 2027 amplify Fire's strength to extraordinary levels — in 2027's Ding Wei, those with Fire-supportive charts benefit from the continuation of the Fire cycle's positive momentum. For Bing Fire, earned income remains stable and gradually improving. The Ji Earth (Eating God) hidden in the Goat branch favours income from skills, craftsmanship, and expertise — this is a good year for leveraging professional competence into consulting fees, advisory roles, or specialised service income.</p></div>
+
+    <div class="insight insight-red"><h>Speculative Trading — Moderate Risk, Structured Approach Required</h><p>2027 is more trading-friendly than 2026 — the Rob Wealth volatility and financial dispute risk decrease significantly. The Yin Fire Goat energy is less explosive and more measured. However, Metal (Wealth) remains absent from the natal chart, and the Goat branch contains no Metal at all — meaning Wealth Stars are still rootless and trading discipline must be externally maintained. The Eating God (Ji Earth in Goat) energy can support systematic, skills-based trading strategies — where the edge comes from craft and repetition rather than bold directional bets. Rule-based, backtested strategies with defined risk parameters continue to be the appropriate framework. Avoid FOMO entries and oversizing during periods of strong emotional conviction — a persistent vulnerability for this chart.</p></div>
+
+    <div class="grid-2" style="margin-bottom:16px;">
+      <div class="card card-teal">
+        <div class="card-label">Favourable trading months 2027</div>
+        <div class="pills" style="margin-top:8px;">
+          <span class="pill pill-red">Feb–Mar (Tiger/Rabbit months)</span>
+          <span class="pill pill-gold">May–Jun (Dragon/Snake months)</span>
+          <span class="pill pill-amber">Oct–Nov (Dog/Pig months)</span>
+        </div>
+        <div class="card-sub" style="margin-top:8px;">Wood and Fire month energy supports the Bing Fire Day Master — clearer thinking, stronger conviction, better execution.</div>
+      </div>
+      <div class="card card-red">
+        <div class="card-label">Caution months 2027</div>
+        <div class="pills" style="margin-top:8px;">
+          <span class="pill pill-purple">Jul–Aug (Horse/Goat months)</span>
+          <span class="pill pill-purple">Dec–Jan (Rat/Ox months)</span>
+        </div>
+        <div class="card-sub" style="margin-top:8px;">Excess Fire in summer months can lead to overconfidence and impulsive decisions. Winter Water months suppress Day Master energy — reduce risk exposure.</div>
+      </div>
+    </div>
+
+    <div class="warn-box">⚠️ <strong style="color:var(--paper);">Key financial watchpoint 2027:</strong> The Goat (未) and Day Branch Dog (戌) form a partial punishment relationship (未戌刑). This subtle tension can manifest as unexpected financial complications or strained partnerships around financial matters — particularly in Q2 (April–June). Maintain clear written agreements for all money-related collaborations.</div>
+
+    <hr class="div">
+    <div class="section-eyebrow">Relationships — 2027</div>
+
+    <div class="insight insight-purple"><h>Yin Fire Goat — Year of Emotional Deepening</h><p>The Goat's gentle, creative, harmony-seeking nature resonates powerfully with the natal Pisces stellium. The Goat year rewards emotional sensitivity and love deepens through gentleness — relationships flourish when he leads with protection rather than dominance. For a man with Venus exalted in Pisces and a Leo Moon craving warmth and recognition, 2027 creates an emotionally rich climate. A married man benefits most by investing in romantic gestures, quality time, and genuine emotional presence with his wife. This is the year to build emotional depth in the relationship, not just logistical partnership.</p></div>
+
+    <div class="insight insight-teal"><h>Single Men — Romantic Opportunities Through Creative Contexts</h><p>The Ji Earth Eating God energy in the Goat branch favours meeting romantic prospects through creative, collaborative, or intellectually stimulating contexts — workshops, creative projects, professional mentorship circles, or cultural environments. The Year of the Fire Goat 2027 asks Tiger men to soften their approach — leadership through protection and care succeeds better than aggressive pursuit. The Goat year rewards emotional sensitivity, with single Tiger men attracting gentler, more artistically inclined women. The Pisces stellium's romantic idealism is well-supported this year — but verify compatibility through time and shared experience, not just initial attraction.</p></div>
+
+    <hr class="div">
+    <div class="section-eyebrow">Family — 2027</div>
+
+    <div class="insight insight-gold"><h>Home as Creative Sanctuary — Year of Domestic Enrichment</h><p>The Goat's Earth energy and the Cancer 4th house create a powerful resonance in 2027 — this is one of the best years in the cycle for home, family, and domestic investment. Property-related decisions made thoughtfully in 2027 tend to hold long-term value. Family relationships benefit from the year's softer emotional energy — conflicts that built up under 2026's competitive pressure can be resolved with greater ease. The Leo Moon thrives when family life feels celebratory rather than transactional — create rituals of appreciation and acknowledgment within the household.</p></div>
+
+    <div class="insight insight-amber"><h>Children and Creative Legacy</h><p>The Hour Pillar's Wood Dragon energy activates positively in Fire years. 2027's creative and emotionally nurturing tone creates an excellent environment for parenting, educational investment, and creative legacy projects — things you want to pass down or build for future generations. If there are children in the picture, 2027 is a particularly meaningful year for deepening those bonds through shared creative or learning experiences.</p></div>
+
+    <hr class="div">
+    <div class="section-eyebrow">Feng Shui — 2027 Flying Stars</div>
+
+    <div class="insight insight-red"><h>2027 Annual Star Distribution</h><p>In 2027, the Five Yellow (most challenging annual star) moves to the North sector — reinforce this area with six-emperor coins or copper remedies, and avoid major disturbances there. The Eight White Wealth Star (most auspicious) lands in the Southeast — activate this sector with green plants, activity, and light to draw wealth energy. The One White Romance Star sits in the Northwest, supporting relationship luck (aligning with the Kua 2 Northwest Nian Yin direction). Place rose quartz or paired objects in the Northwest to support relationship formation or deepening.</p></div>
+
+    <div class="compass-grid" style="margin-top:10px;">
+      <div class="compass-dir compass-good"><div class="compass-dir-title">Southeast 💰 Eight White</div><div class="compass-dir-sub">2027 Wealth Star — activate with plants and light</div></div>
+      <div class="compass-dir compass-good"><div class="compass-dir-title">Northwest 💑 One White</div><div class="compass-dir-sub">2027 Romance Star — activate for relationships</div></div>
+      <div class="compass-dir compass-bad"><div class="compass-dir-title">North ⚠️ Five Yellow</div><div class="compass-dir-sub">Most challenging star — use copper remedies, avoid disturbance</div></div>
+      <div class="compass-dir compass-bad"><div class="compass-dir-title">West 二黑 Two Black</div><div class="compass-dir-sub">Illness star — keep clean, place copper gourd here</div></div>
+    </div>
+
+    <hr class="div">
+    <div class="section-eyebrow">Western Astrology — Key 2027 Transits</div>
+
+    <div class="insight insight-purple"><h>Jupiter in Leo (mid-2027) — Leo Moon Activation</h><p>This is the headline transit of 2027 for this chart. Jupiter conjuncts the natal Leo Moon in the second half of 2027 — a major emotional, creative, and recognition expansion. Opportunities to be seen, celebrated, and generously rewarded for genuine contributions arrive. The Leo Moon's deep need for appreciation and recognition receives its most favourable planetary support in over a decade. Creative projects, public-facing work, and emotional generosity all carry greater returns than usual.</p></div>
+
+    <div class="insight insight-amber"><h>Saturn — Restructuring Completes</h><p>Saturn's transit through Pisces completes, having systematically restructured the natal stellium. By early 2027, the pressure lifts and clarity replaces confusion about identity, values, and professional direction. Neptune continues its slow approach toward the natal Sun position — deepening spiritual awareness, creative vision, and intuitive capacity. The Capricorn Midheaven continues its slow, steady authority accumulation — by age 41, professional credibility is at a meaningfully higher level than at 38.</p></div>
+
+    <hr class="div">
+
+    <div class="section-eyebrow">2027 Monthly Rhythm</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">Feb – Mar · Year Opens Softly</div><div class="tl-text">Slower start than 2026. Use this window for planning, system-building, and consolidating gains from the previous year. Good for refining trading strategies and reviewing financial structures.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">Apr – Jun · Partnership Watchpoint ⚠️</div><div class="tl-text">Wei-Xu partial punishment active. Monitor financial partnerships carefully — clarify agreements. Relationship tensions possible if expectations are misaligned. Address issues directly rather than deferring.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">Jul – Sep · Jupiter-Moon Peak 🌟</div><div class="tl-text">Best window of 2027. Jupiter approaches natal Leo Moon — recognition, emotional fulfilment, creative expression, and career visibility peak. Put yourself forward boldly during this window. High-impact relationships form or deepen.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">Oct – Nov · Harvest and Depth</div><div class="tl-text">Excellent for emotional relationship work, family investment, and completing projects started in 2026. Financial consolidation. Trading: moderate risk, rule-based approach. Good months for long-term strategic planning.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">Dec · Year-End Reflection</div><div class="tl-text">Mood may dip slightly as Water energy increases. Use this as a genuine reflection period — not a cause for alarm. Rest, consolidate, and prepare intentions for 2028 (Year of the Earth Monkey — a more complex year for Tiger).</div></div>
+    </div>
+
+    <div class="warn-box" style="margin-top:16px;">⚠️ <strong style="color:var(--paper);">2028 preview:</strong> The Earth Monkey year (戊申) in 2028 brings a direct Tiger-Monkey clash (寅申冲) — one of the most disruptive annual interactions for Tiger-born individuals. Begin preparing stable foundations, documented agreements, and risk buffers in late 2027 to cushion against the more volatile 2028 environment.</div>
+
+    <hr class="div">
+
+    <div class="section-eyebrow">2026 vs 2027 — Side-by-Side Comparison</div>
+    <div style="overflow-x:auto; margin-top:12px;">
+      <table style="width:100%; border-collapse:collapse; font-size:12px;">
+        <thead>
+          <tr style="border-bottom:1px solid var(--border);">
+            <th style="text-align:left; padding:8px 12px; color:var(--gold); font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.1em; font-weight:400;">Domain</th>
+            <th style="text-align:center; padding:8px 12px; color:#E8A835; font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.1em; font-weight:400;">2026 Bing Wu 🐴</th>
+            <th style="text-align:center; padding:8px 12px; color:#4DB6AC; font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.1em; font-weight:400;">2027 Ding Wei 🐐</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--border2);">
+            <td style="padding:10px 12px; color:var(--slate2);">Overall energy</td>
+            <td style="padding:10px 12px; text-align:center; color:#E8A835;">🔥 Explosive, high-stakes</td>
+            <td style="padding:10px 12px; text-align:center; color:#4DB6AC;">🕯️ Gentle, consolidating</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border2);">
+            <td style="padding:10px 12px; color:var(--slate2);">Career</td>
+            <td style="padding:10px 12px; text-align:center; color:var(--paper);">9.0 — Breakthrough</td>
+            <td style="padding:10px 12px; text-align:center; color:var(--paper);">7.8 — Consolidation</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border2);">
+            <td style="padding:10px 12px; color:var(--slate2);">Wealth (earned)</td>
+            <td style="padding:10px 12px; text-align:center; color:var(--paper);">7.8 — Growing</td>
+            <td style="padding:10px 12px; text-align:center; color:var(--paper);">7.5 — Steady</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border2);">
+            <td style="padding:10px 12px; color:var(--slate2);">Trading / Speculation</td>
+            <td style="padding:10px 12px; text-align:center; color:#EF9A9A;">5.8 — High risk</td>
+            <td style="padding:10px 12px; text-align:center; color:#E8A835;">6.5 — Moderate risk</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border2);">
+            <td style="padding:10px 12px; color:var(--slate2);">Relationships</td>
+            <td style="padding:10px 12px; text-align:center; color:var(--paper);">7.8 — Tested</td>
+            <td style="padding:10px 12px; text-align:center; color:var(--paper);">8.5 — Deepening</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border2);">
+            <td style="padding:10px 12px; color:var(--slate2);">Family</td>
+            <td style="padding:10px 12px; text-align:center; color:var(--paper);">8.2 — Stable</td>
+            <td style="padding:10px 12px; text-align:center; color:var(--paper);">8.8 — Enriched</td>
+          </tr>
+          <tr>
+            <td style="padding:10px 12px; color:var(--slate2);">Health</td>
+            <td style="padding:10px 12px; text-align:center; color:var(--paper);">7.0 — Watch overwork</td>
+            <td style="padding:10px 12px; text-align:center; color:var(--paper);">7.5 — Rest supported</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr class="div">
+    <div class="section-eyebrow">2027 Fortune Scores</div>
+    <div class="meter-row"><span class="meter-label">Overall fortune</span><div class="meter-track"><div class="meter-fill" style="width:78%; background:#C9A84C;"></div></div><span class="meter-val">7.8</span></div>
+    <div class="meter-row"><span class="meter-label">Career / Status</span><div class="meter-track"><div class="meter-fill" style="width:78%; background:#4DB6AC;"></div></div><span class="meter-val">7.8</span></div>
+    <div class="meter-row"><span class="meter-label">Wealth (earned)</span><div class="meter-track"><div class="meter-fill" style="width:75%; background:#E8A835;"></div></div><span class="meter-val">7.5</span></div>
+    <div class="meter-row"><span class="meter-label">Trading / Speculation</span><div class="meter-track"><div class="meter-fill" style="width:65%; background:#E8A835;"></div></div><span class="meter-val">6.5</span></div>
+    <div class="meter-row"><span class="meter-label">Relationships</span><div class="meter-track"><div class="meter-fill" style="width:85%; background:#D4537E;"></div></div><span class="meter-val">8.5</span></div>
+    <div class="meter-row"><span class="meter-label">Family</span><div class="meter-track"><div class="meter-fill" style="width:88%; background:#4DB6AC;"></div></div><span class="meter-val">8.8</span></div>
+    <div class="meter-row"><span class="meter-label">Health</span><div class="meter-track"><div class="meter-fill" style="width:75%; background:#E8A835;"></div></div><span class="meter-val">7.5</span></div>
+  </div>
+</div>
+
+</main>
+
+<div class="disclaimer">
+  Sources: Swiss Ephemeris (planetary positions), Qiong Tong Bao Jian (BaZi Temperature Adjustment), Joey Yap BaZi methodology, Eight Mansions Feng Shui, yourchineseastrology.com, cafeastrology.com, thehoroscope.co, imperialharvest.com, deeporacle.ai<br>
+  This reading synthesises Western Astrology, Chinese BaZi Four Pillars of Destiny, and Classical Feng Shui for the birth data: 24 February 1986, 8:32 AM, Singapore (GMT+8).<br>
+  For entertainment and self-reflection purposes. Consult a certified BaZi or Feng Shui practitioner for personalised professional consultation.
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
